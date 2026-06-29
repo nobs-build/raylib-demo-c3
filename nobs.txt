@@ -5,10 +5,10 @@ build: +raylib/raylib::build
     C3C
     EXE
     C3C_FILES = P"(src/main.c3)"
-    C3C_FLAGS += [
+    C3C_FLAGS = [
         "-g0",
         "--wincrt=dynamic"
     ]
-    LIB += [ "gdi32", "winmm", "user32", "shell32", "opengl32" ]
+    LIB = [ "gdi32", "winmm", "user32", "shell32", "opengl32" ]
     OUTPUT_NAME = "raylib_hello"
 }
