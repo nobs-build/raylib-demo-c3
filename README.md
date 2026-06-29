@@ -5,11 +5,49 @@ Minimal Windows demo that builds a C3 raylib window through nobs.
 ## Build
 
 ```powershell
-C:\nobs\nobs.exe
+nobs
 ```
 
-The project imports the registered `raylib` nobs project. The `build` target uses the registered nobs `c3c` toolchain with `C3C_FILES` to compile `src/main.c3`, after `raylib/raylib::build` produces `raylib.lib`.
+The project imports the registered [raylib](https://github.com/nobs-build/raylib) nobs project. The `build` target uses the registered nobs `c3c` toolchain with `C3C_FILES` to compile `src/main.c3`, after `raylib/raylib::build` produces `raylib.lib`.
 
-The app links raylib through nobs `LIB` and `LIBPATH`.
+## Registry setup
 
-Nobs reports the executable as `out/c3c-3/app/build/raylib_hello.exe`. With the current local `c3c`, the physical file is still emitted as `out/c3c-3/app/build/raylib_hello.exe.exe`.
+Nobs keeps machine-local registry data in:
+
+```text
+%APPDATA%\nobs\.nobs_registry.txt
+```
+
+First detect the C/C++ toolchains used by raylib:
+
+```powershell
+nobs --find-compilers
+```
+
+Register the raylib project from the raylib repository root:
+
+```powershell
+cd E:\src\raylib
+nobs -r
+```
+
+The registry should then contain a project entry like:
+
+```make
+projects {
+  raylib "E:\src\raylib\.nobs_project.txt"
+}
+```
+
+This demo also needs the C3 compiler registered as a nobs tool:
+
+```make
+tools {
+  c3c {
+    tool_type = "c3c"
+    toolchain_path = "C:\C3"
+  }
+}
+```
+
+If your C3 install lives somewhere else, change `toolchain_path` to the directory that contains `c3c.exe`.
