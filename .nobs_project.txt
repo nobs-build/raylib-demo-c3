@@ -1,0 +1,17 @@
+name raylib_demo_c3
+
+import {
+  raylib (windows_release);
+}
+
+units {
+  app {
+    "nobs.txt"
+  }
+}
+
+profiles {
+  default {
+    WINDOWS
+  }
+}
